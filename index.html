@@ -99,10 +99,17 @@ nav a:hover{text-decoration:underline}
 
 /* members */
 .vid{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,var(--mat),#0e2747);border-radius:10px;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
-.vid .play{width:84px;height:84px;border-radius:50%;background:var(--red);margin:0 auto 14px;display:grid;place-items:center}
+.vid .play{width:84px;height:84px;border-radius:50%;border:0;background:var(--red);margin:0 auto 14px;display:grid;place-items:center}
 .vid .play::after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
 .vid p{margin:0 auto;color:#d6e3f3}
-.vid .lbl{position:absolute;top:14px;left:14px;background:var(--gold);color:#14202f;font-weight:600;font-size:14px;padding:3px 12px;border-radius:30px}
+.vid .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.55));border-radius:0 0 10px 10px;font-size:14px;color:#dce6f2}
+.vid .pp{width:0;height:0;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.vid .trk{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+.vid .trk i{display:block;width:0;height:100%}
+.vid .err{position:absolute;inset:0;border-radius:10px;background:rgba(5,12,24,.9);display:grid;place-content:center;gap:6px;padding:20px}
+.vid .err[hidden]{display:none}
+.vid .err span{color:#aab7c6;font-size:15px}
+.vid .lbl{z-index:1;position:absolute;top:14px;left:14px;background:var(--gold);color:#14202f;font-weight:600;font-size:14px;padding:3px 12px;border-radius:30px}
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:22px}
 .person{border:2px dashed var(--line);border-radius:10px;padding:18px;border-top:8px solid var(--mat)}
 .person:nth-child(2){border-top-color:var(--red)}
@@ -321,8 +328,10 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
     <h2>People like you, and like him</h2>
     <p class="lead">Hear from a wrestler who was nervous at first, and from a parent who once had the same worries you do.</p>
     <div class="two">
-      <div class="vid" role="img" aria-label="Video interview placeholder"><span class="lbl">Member interview</span>
-        <div><div class="play"></div><b>A 60-second interview with a current wrestler</b><p class="small" style="color:#c9d8ec">Embed your YouTube video here</p></div>
+      <div class="vid"><span class="lbl">Member interview</span>
+        <div><button class="play" id="play" aria-label="Play the interview"></button><b>A 60-second interview with a current wrestler</b></div>
+        <div class="err" id="vErr" hidden><b>This video can't be played right now.</b><span>Please try again later.</span></div>
+        <div class="ctl" aria-hidden="true"><i class="pp"></i><div class="trk"><i></i></div><span>0:00 / 1:00</span></div>
       </div>
       <div>
         <h3>In the interview</h3>
@@ -428,6 +437,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
     });
   }));
 
+  document.getElementById('play').addEventListener('click', () => { document.getElementById('vErr').hidden = false; });
   const qs = [...document.querySelectorAll('#qs button')], list = document.getElementById('list');
   const picked = () => qs.filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.textContent);
   qs.forEach(q => q.addEventListener('click', () => {
