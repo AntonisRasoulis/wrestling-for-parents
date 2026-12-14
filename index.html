@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wrestling for parents</title>
-<meta name="claude:search" content="A one-page general information website about high school wrestling, written for parents who are nervous about letting their son join. Visitors click hotspots on a drawing of the practice room, flip myth-buster cards that answer worries about brutality, injuries and cauliflower ear, meet team members, and build a list of questions to ask a coach when they visit a practice. Blue wrestling-mat colours with a red accent; like a recruiting or parent information page.">
+<meta name="claude:search" content="A one-page general information website about high school wrestling, written for parents who are nervous about letting their son join. Visitors click hotspots on a drawing of the practice room, flip myth-buster cards that answer worries about brutality, injuries and cauliflower ear, meet team members, and see the time and money a season costs. Blue wrestling-mat colours with a red accent; like a recruiting or parent information page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -139,15 +139,6 @@ nav a:hover{text-decoration:underline}
 .cost{width:100%;border-collapse:collapse;font-size:16px}
 .cost td{padding:9px 0;border-bottom:1px solid #dbe3ee}.cost td:last-child{text-align:right;font-weight:600}
 .cost tr:last-child td{border:0;font-size:19px;color:var(--red)}
-.visit{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:820px){.visit{grid-template-columns:1fr}}
-.days{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
-.days button{min-height:46px;min-width:64px;padding:8px 14px;text-align:left;border-radius:6px;border:2px solid #fff;background:transparent;color:#fff;font-weight:600}
-.days button[aria-pressed=true]{background:#fff;color:#14202f}
-.ticket{background:#fff;color:#14202f;border-radius:10px;padding:22px;border-top:8px solid var(--red)}
-.ticket h3{margin-bottom:8px}
-.ticket ul{margin:0;padding-left:20px}
-.ticket li{margin:4px 0}
 @media(max-width:600px){.week{grid-template-columns:repeat(3,minmax(0,1fr))}}
 footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px)}
 </style>
@@ -159,7 +150,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
   <a href="#practice">Practice</a>
   <a href="#myths">Myths vs. facts</a>
   <a href="#members">Real stories</a>
-  <a href="#visit">Next step</a>
+  <a href="#cost">Time and cost</a>
 </nav>
 
 <!-- 1. BANNER AND WELCOME -->
@@ -171,7 +162,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
     <ul class="worries" aria-label="Common worries"><li>Is it brutal?</li><li>Will he get hurt?</li><li>Cauliflower ear?</li></ul>
     <div class="acts">
       <a class="btn" href="#myths">Check the facts</a>
-      <a class="btn ghost" href="#visit">Watch one practice</a>
+      <a class="btn ghost" href="#cost">See time and cost</a>
     </div>
   </div>
   <div class="art" aria-hidden="true">
@@ -275,7 +266,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
   <div class="wrap">
     <h2>Worries of Wrestling</h2>
     <p class="lead">Tap a worry to flip it.</p>
-    <div class="score"><span id="count">0 of 4 worries answered</span><div class="meter"><i id="meter"></i></div></div>
+    <div class="score"><span id="count">0 of 7 worries answered</span><div class="meter"><i id="meter"></i></div></div>
     <div class="cards">
       <div class="card"><div class="inner">
         <button class="q" aria-expanded="false"><small>Expectation</small>“It's a brutal sport for aggressive kids.”</button>
@@ -319,6 +310,30 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
           <button class="back">Flip back</button>
         </div>
       </div></div>
+      <div class="card"><div class="inner">
+        <button class="q" aria-expanded="false"><small>Expectation</small>“He'll have to starve himself to make weight.”</button>
+        <div class="a">
+          <small>Reality</small>
+          <p>High school wrestling follows weight-management rules. A wrestler has a minimum weight he can't go below, and there are limits on how fast he can lose weight to reach a class.</p>
+          <button class="back">Flip back</button>
+        </div>
+      </div></div>
+      <div class="card"><div class="inner">
+        <button class="q" aria-expanded="false"><small>Expectation</small>“The mats will spread skin infections.”</button>
+        <div class="a">
+          <small>Reality</small>
+          <p>Skin infections can happen in any contact sport, so wrestling takes them seriously. Mats are cleaned, officials check each wrestler's skin before competition, and coaches ask wrestlers to shower after practice.</p>
+          <button class="back">Flip back</button>
+        </div>
+      </div></div>
+      <div class="card"><div class="inner">
+        <button class="q" aria-expanded="false"><small>Expectation</small>“What if he loses?”</button>
+        <div class="a">
+          <small>Reality</small>
+          <p>He will, sometimes, and so does every wrestler. Wrestling is one-on-one, so he knows exactly what to work on next, and learning to get back up is a big part of what it teaches.</p>
+          <button class="back">Flip back</button>
+        </div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -348,10 +363,10 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
 </section>
 
 <!-- 5. INVITATION OUTRO -->
-<section class="band outro" id="visit">
+<section class="band outro" id="cost">
   <div class="wrap">
-    <h2>The real cost, in hours and dollars</h2>
-    <p class="lead">You'd plan a budget before you sign anything. Here's the plan for wrestling.</p>
+    <h2>The cost in hours and dollars</h2>
+    <p class="lead">See what time and money will be spent on wrestling.</p>
     <div class="big"><div><b>~10 hrs</b><span>a week, right after school</span></div><div><b>~$100–180</b><span>gear for the whole season</span></div><div><b>4 months</b><span>November to February</span></div></div>
     <div class="tabs" role="tablist">
       <button role="tab" id="t-time" aria-selected="true" aria-controls="p-time">Time</button>
@@ -371,26 +386,6 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
         <tr><td>Season total</td><td>about $100–180</td></tr>
       </table>
       <p class="small" style="margin:10px 0 0">Typical gear prices. Some teams also charge a fee.</p>
-    </div>
-
-    <div class="visit">
-      <div>
-        <h2>Your next step: watch one practice</h2>
-        <p class="lead">No sign-up, no gear, no commitment. Call your son's school athletic office, ask for the wrestling coach, and ask to sit in on one practice. Most coaches are glad to have parents watch.</p>
-        <p style="margin-bottom:6px">Tap the questions you want to ask:</p>
-        <div class="days" id="qs">
-          <button aria-pressed="false">Do wrestlers wear head gear in practice too?</button>
-          <button aria-pressed="false">How are beginners paired for live wrestling?</button>
-          <button aria-pressed="false">How do you handle weight? Do you discourage cutting?</button>
-          <button aria-pressed="false">Who checks for skin infections?</button>
-        </div>
-      </div>
-      <div class="ticket" aria-live="polite">
-        <h3>Your questions for the coach</h3>
-        <ul id="list"><li>Tap a question to add it.</li></ul>
-        <button class="btn" id="copy" style="margin-top:16px">Copy my questions</button>
-        <span id="copied" class="small" style="margin-left:10px"></span>
-      </div>
     </div>
   </div>
 </section>
@@ -414,13 +409,14 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
   }));
 
   const seen = new Set(), count = document.getElementById('count'), meter = document.getElementById('meter');
+  const total = document.querySelectorAll('.card').length;
   document.querySelectorAll('.card').forEach((c, i) => {
     const q = c.querySelector('.q'), a = c.querySelector('.a'), back = c.querySelector('.back');
     const set = open => {
       c.classList.toggle('open', open);
       q.setAttribute('aria-expanded', open);
       a.inert = !open; q.inert = open;
-      if (open) { seen.add(i); count.textContent = `${seen.size} of 4 worries answered`; meter.style.width = seen.size * 25 + '%'; back.focus(); }
+      if (open) { seen.add(i); count.textContent = `${seen.size} of ${total} worries answered`; meter.style.width = seen.size * 100 / total + '%'; back.focus(); }
       else q.focus();
     };
     a.inert = true;
@@ -438,20 +434,6 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
   }));
 
   document.getElementById('play').addEventListener('click', () => { document.getElementById('vErr').hidden = false; });
-  const qs = [...document.querySelectorAll('#qs button')], list = document.getElementById('list');
-  const picked = () => qs.filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.textContent);
-  qs.forEach(q => q.addEventListener('click', () => {
-    q.setAttribute('aria-pressed', q.getAttribute('aria-pressed') !== 'true');
-    const p = picked();
-    list.innerHTML = p.length ? p.map(t => `<li>${t}</li>`).join('') : '<li>Tap a question to add it.</li>';
-  }));
-  const copied = document.getElementById('copied');
-  document.getElementById('copy').addEventListener('click', async () => {
-    const p = picked();
-    if (!p.length) { copied.textContent = 'Pick a question first.'; return; }
-    try { await navigator.clipboard.writeText(p.map(t => '- ' + t).join('\n')); copied.textContent = 'Copied.'; }
-    catch (e) { copied.textContent = 'Copy didn\'t work here; select the list instead.'; }
-  });
 }
 </script>
 </body>
