@@ -69,6 +69,8 @@ nav a:hover{text-decoration:underline}
 .tip{margin:10px 0 0;font-size:15px;color:#b9cbe2}
 .plan{margin-top:28px}
 .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.plan .row{grid-template-columns:12em minmax(40px,1fr) 3.5em}
+.row small{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
 .row .bar{height:22px;border-radius:4px;background:var(--mat)}
 .row .bar.live{background:var(--red)}
 .row span:last-child{text-align:right;color:var(--soft)}
@@ -194,14 +196,14 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
       <g><ellipse cx="460" cy="385" rx="52" ry="68" fill="#111"/><ellipse cx="460" cy="385" rx="40" ry="54" fill="#d5233f"/><path d="M432 350 Q450 330 472 340" stroke="#ff8fa0" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="460" cy="385" rx="14" ry="20" fill="#7d0a1d"/></g>
       <ellipse cx="380" cy="470" rx="34" ry="18" fill="#1b1f27"/>
       </g>
-      <text x="380" y="560" fill="#fff" font-family="Barlow" font-weight="600" font-size="22" text-anchor="middle">Headgear: required, every match</text>
+      <text x="380" y="560" fill="#fff" font-family="Barlow" font-weight="600" font-size="22" text-anchor="middle">Head gear: required, every match</text>
     </svg>
   </div>
 </header>
 <div class="band stats" style="padding-top:clamp(20px,3vw,36px)">
   <div><b>6 min</b><span>Length of a high school match</span></div>
   <div><b>1</b><span>Trained referee on every match</span></div>
-  <div><b>100%</b><span>Wear headgear in every match</span></div>
+  <div><b>100%</b><span>Wear head gear in every match</span></div>
   <div><b>0</b><span>Punches, kicks or slams allowed</span></div>
 </div>
 </div>
@@ -213,7 +215,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
     <p class="lead">Tap each red dot to see what it's for.</p>
     <div class="two">
       <div class="room">
-        <svg viewBox="0 0 800 520" role="img" aria-label="Drawing of the wrestling room: a mat, a referee, a scale and headgear on a bench">
+        <svg viewBox="0 0 800 520" role="img" aria-label="Drawing of the wrestling room: a mat, a referee, a scale and head gear on a bench">
           <rect width="800" height="300" fill="#dfe7f1"/>
           <rect y="280" width="800" height="20" fill="#c9d5e3"/>
           <rect x="40" y="60" width="300" height="60" rx="4" fill="#1f4f8f"/>
@@ -223,7 +225,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
           <path d="M0 300 H800 V520 H0Z" fill="#1f4f8f"/>
           <ellipse cx="420" cy="420" rx="330" ry="80" fill="none" stroke="#fff" stroke-width="8"/>
           <ellipse cx="420" cy="420" rx="60" ry="15" fill="none" stroke="#fff" stroke-width="5"/>
-          <!-- bench + headgear -->
+          <!-- bench + head gear -->
           <rect x="40" y="250" width="200" height="16" rx="3" fill="#8a6a4a"/>
           <rect x="54" y="266" width="10" height="40" fill="#6e5238"/><rect x="216" y="266" width="10" height="40" fill="#6e5238"/>
           <path d="M100 246 C100 200 170 200 170 246" fill="none" stroke="#1b1f27" stroke-width="8"/>
@@ -244,7 +246,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
           <circle cx="420" cy="248" r="26" fill="#e7b58f"/>
           <path d="M394 244 Q420 212 446 244" fill="#3b2a1f"/>
         </svg>
-        <button class="hs" style="left:17%;top:40%" data-i="0" aria-pressed="false" aria-label="Headgear">1</button>
+        <button class="hs" style="left:17%;top:40%" data-i="0" aria-pressed="false" aria-label="Head gear">1</button>
         <button class="hs" style="left:52%;top:62%" data-i="1" aria-pressed="false" aria-label="The referee">2</button>
         <button class="hs" style="left:91%;top:34%" data-i="2" aria-pressed="false" aria-label="The scale">3</button>
         <button class="hs" style="left:80%;top:21%" data-i="3" aria-pressed="false" aria-label="The match clock">4</button>
@@ -256,12 +258,12 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
         </div>
         <div class="plan">
           <h3>A typical 2-hour practice</h3>
-          <div class="row"><span>Warm-up and stretching</span><div class="bar" style="width:33%"></div><span>20 min</span></div>
-          <div class="row"><span>Technique drills</span><div class="bar" style="width:75%"></div><span>45 min</span></div>
-          <div class="row"><span>Live wrestling</span><div class="bar live" style="width:42%"></div><span>25 min</span></div>
-          <div class="row"><span>Conditioning</span><div class="bar" style="width:33%"></div><span>20 min</span></div>
-          <div class="row"><span>Cool-down and talk</span><div class="bar" style="width:17%"></div><span>10 min</span></div>
-          <p class="small">Live wrestling, in red, is only about a fifth of practice. Times vary by team.</p>
+          <div class="row"><span>Warm-up and stretching<small>Cartwheels, jumping jacks, jogging</small></span><div class="bar" style="width:33%"></div><span>20 min</span></div>
+          <div class="row"><span>Technique drills<small>Takedowns and escapes with a partner</small></span><div class="bar" style="width:75%"></div><span>45 min</span></div>
+          <div class="row"><span>Live wrestling<small>Practice matches against a teammate his size</small></span><div class="bar live" style="width:42%"></div><span>25 min</span></div>
+          <div class="row"><span>Conditioning<small>Running, sit-ups, jump rope</small></span><div class="bar" style="width:33%"></div><span>20 min</span></div>
+          <div class="row"><span>Cool-down and talk<small>Light stretching and a talk with the coach</small></span><div class="bar" style="width:17%"></div><span>10 min</span></div>
+          <p class="small">Times may vary by practice.</p>
         </div>
       </div>
     </div>
@@ -304,8 +306,8 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
         <button class="q" aria-expanded="false"><small>Expectation</small>“He'll end up with cauliflower ear.”</button>
         <div class="a">
           <small>Reality</small>
-          <p>Cauliflower ear comes from an unprotected ear being rubbed again and again. In high school wrestling, headgear is mandatory in every match (national rule 4-1-4 calls it ear guards), and good teams wear it in practice too.</p>
-          <p>Coaches check for early swelling, which a doctor can drain before it hardens. Among high school wrestlers who wear headgear, it's uncommon.</p>
+          <p>Cauliflower ear comes from an unprotected ear being rubbed again and again. In high school wrestling, head gear is mandatory in every match (national rule 4-1-4 calls it ear guards), and good teams wear it in practice too.</p>
+          <p>Coaches check for early swelling, which a doctor can drain before it hardens. Among high school wrestlers who wear head gear, it's uncommon.</p>
           <button class="back">Flip back</button>
         </div>
       </div></div>
@@ -340,7 +342,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
     </div>
     <div class="people">
       <div class="person"><div class="ph">Photo of a wrestler at practice</div><h3>Marcus, 10th grade</h3><div class="tag">Was afraid of: getting hurt</div><p>“I thought I'd get thrown around on day one. Instead, we spent the first two weeks learning how to stand, move and fall safely.”</p></div>
-      <div class="person"><div class="ph">Photo of a parent at a match</div><h3>Linda, parent of a junior</h3><div class="tag">Was afraid of: cauliflower ear</div><p>“I almost said no because of the ears. Then I watched one practice and saw every boy in headgear and a coach who stopped drills to fix technique.”</p></div>
+      <div class="person"><div class="ph">Photo of a parent at a match</div><h3>Linda, parent of a junior</h3><div class="tag">Was afraid of: cauliflower ear</div><p>“I almost said no because of the ears. Then I watched one practice and saw every boy in head gear and a coach who stopped drills to fix technique.”</p></div>
       <div class="person"><div class="ph">Photo of a wrestler with good grades</div><h3>Daniel, 11th grade</h3><div class="tag">Was afraid of: falling behind in school</div><p>“Practice ends at five, so homework happens right after dinner. Having less free time made me stop wasting it.”</p></div>
     </div>
     <p class="small" style="margin-top:14px">Sample profiles: replace the names, quotes and photos with real wrestlers and parents you interview.</p>
@@ -366,7 +368,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
     <div class="pane" id="p-cost" role="tabpanel" aria-labelledby="t-cost" hidden>
       <table class="cost">
         <tr><td>Wrestling shoes</td><td>about $60–120</td></tr>
-        <tr><td>Headgear</td><td>about $35–60</td></tr>
+        <tr><td>Head gear</td><td>about $35–60</td></tr>
         <tr><td>Team singlet</td><td>usually loaned by the school</td></tr>
         <tr><td>Season total</td><td>about $100–180</td></tr>
       </table>
@@ -379,7 +381,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
         <p class="lead">No sign-up, no gear, no commitment. Call your son's school athletic office, ask for the wrestling coach, and ask to sit in on one practice. Most coaches are glad to have parents watch.</p>
         <p style="margin-bottom:6px">Tap the questions you want to ask:</p>
         <div class="days" id="qs">
-          <button aria-pressed="false">Do wrestlers wear headgear in practice too?</button>
+          <button aria-pressed="false">Do wrestlers wear head gear in practice too?</button>
           <button aria-pressed="false">How are beginners paired for live wrestling?</button>
           <button aria-pressed="false">How do you handle weight? Do you discourage cutting?</button>
           <button aria-pressed="false">Who checks for skin infections?</button>
@@ -400,17 +402,17 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
 <script>
 {
   const spots = [
-    {t:"Headgear", p:"Required in every high school match by national rules. Rigid, padded cups cover the ears so they can't be rubbed or folded. That rubbing is what causes cauliflower ear.", tip:"Each wrestler has his own."},
-    {t:"The referee", p:"A trained, certified official is on the mat for every match. Slams, twisting holds and moves that bend a joint the wrong way are illegal. If a hold starts to look dangerous, the ref stops it before it's finished.", tip:"Word to know: “potentially dangerous”, the call that stops action right away."},
-    {t:"The scale", p:"Every wrestler is weighed before each competition and only wrestles boys in his own weight class. A 120-pound freshman never faces a 200-pound senior. Officials also check each wrestler's skin, to stop infections from spreading.", tip:"Word to know: “weight class”, his group by body weight."},
-    {t:"The clock", p:"A high school match is three two-minute periods, six minutes in all. Wrestlers score points for control: taking an opponent down, escaping, or holding him on his back.", tip:"Words to know: “takedown” (bringing him to the mat under control) and “pin” (both shoulders held down, which ends the match)."}
+    {t:"Head gear", p:"Required in every high school match by national rules. Rigid, padded cups cover the ears so they can't be rubbed or folded. That rubbing is what causes cauliflower ear. Many schools provide head gear for your children."},
+    {t:"The referee", p:"A trained, certified official is on the mat for every match. Slams, twisting holds and moves that bend a joint the wrong way are illegal. If a hold starts to look dangerous, the ref calls \"potentially dangerous\" and stops it right away."},
+    {t:"The scale", p:"Every wrestler is weighed before each competition and only wrestles boys in his own weight class, a group based on body weight. A 120-pound freshman never faces a 200-pound senior. Officials also check each wrestler's skin to stop infections from spreading."},
+    {t:"The clock", p:"A high school match is three two-minute periods, six minutes in all. Wrestlers score points for control by taking an opponent down, escaping, or holding him on his back. A takedown brings him to the mat under control, and a pin, with both shoulders held down, ends the match."}
   ];
   const info = document.getElementById('info');
   const hs = [...document.querySelectorAll('.hs')];
   hs.forEach(b => b.addEventListener('click', () => {
     const s = spots[+b.dataset.i];
     hs.forEach(x => x.setAttribute('aria-pressed', x === b));
-    info.innerHTML = `<h3>${b.textContent}. ${s.t}</h3><p>${s.p}</p><p class="tip">${s.tip}</p>`;
+    info.innerHTML = `<h3>${b.textContent}. ${s.t}</h3><p>${s.p}</p>`;
   }));
 
   const seen = new Set(), count = document.getElementById('count'), meter = document.getElementById('meter');
