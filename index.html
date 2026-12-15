@@ -170,8 +170,9 @@ img.ph{object-fit:cover;width:100%;height:auto;display:block;padding:0}
 .pl.locked{opacity:.45}
 .key{min-height:48px;min-width:96px;border-radius:8px;border:0;background:var(--c);color:#fff;font-weight:700;font-size:20px}
 .gmsg{text-align:center;font-weight:600;margin:14px auto 0;min-height:1.6em}
-.gctl{text-align:center;margin-top:12px}
+#gstart{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:2;font-size:clamp(18px,2.4vw,24px);padding:.7em 1.6em;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #gstart[hidden]{display:none}
+@media(max-width:600px){#gstart{top:64%;font-size:15px;padding:.45em 1.1em;min-height:0}}
 @media(prefers-reduced-motion:reduce){.pose,.pl{transition:none}.shake{animation:none}}
 footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px)}
 </style>
@@ -461,13 +462,13 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
         <g id="gpa" class="pose" style="--c:#c8102e;opacity:0"><g class="fig"><path class="lim" d="M388 208 L380 236 L352 242"/></g></g>
       </svg>
       <div class="board" aria-live="polite"><span id="s0" style="color:#ff2a2a">0</span><i>vs</i><span id="s1" style="color:#3be04a">0</span></div>
+      <button class="btn" id="gstart">Start match</button>
     </div>
     <div class="players">
       <div class="pl" id="pl0" style="--c:#c8102e"><h3>Player 1</h3><div class="tag2" id="r0">Neutral</div><div class="ind" id="i0"></div><button class="key" id="k0" aria-label="Player 1 move (S key)">S</button></div>
       <div class="pl" id="pl1" style="--c:#1f9d55"><h3>Player 2</h3><div class="tag2" id="r1">Neutral</div><div class="ind" id="i1"></div><button class="key" id="k1" aria-label="Player 2 move (down arrow)">↓</button></div>
     </div>
     <p class="gmsg" id="gmsg" aria-live="polite">Press start when both players are ready.</p>
-    <div class="gctl"><button class="btn" id="gstart">Start match</button></div>
   </div>
 </section>
 
