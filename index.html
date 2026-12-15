@@ -450,9 +450,11 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
         <ellipse cx="320" cy="222" rx="50" ry="7" fill="none" stroke="#fff" stroke-width="4"/>
         <g id="st0" class="pose" style="--c:#c8102e;transform:translate(250px,226px)"><g class="fig"><path class="lim" d="M-4 -70 L-16 -38 L-26 0"/><path class="lim" d="M6 -70 L20 -38 L28 0"/><path d="M-36 0 H-18 M20 0 H38" stroke="#14202f" stroke-width="8" stroke-linecap="round"/><path class="sing" d="M0 -68 L18 -114"/><path class="lim" d="M20 -108 L44 -90 L58 -98"/><circle cx="30" cy="-134" r="15" fill="#e7b58f"/><path d="M16 -140 A15 15 0 0 1 44 -140" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="27" cy="-132" r="7" fill="#14202f"/></g></g>
         <g id="st1" class="pose" style="--c:#1f9d55;transform:translate(390px,226px) scale(-1,1)"><g class="fig"><path class="lim" d="M-4 -70 L-16 -38 L-26 0"/><path class="lim" d="M6 -70 L20 -38 L28 0"/><path d="M-36 0 H-18 M20 0 H38" stroke="#14202f" stroke-width="8" stroke-linecap="round"/><path class="sing" d="M0 -68 L18 -114"/><path class="lim" d="M20 -108 L44 -90 L58 -98"/><circle cx="30" cy="-134" r="15" fill="#e7b58f"/><path d="M16 -140 A15 15 0 0 1 44 -140" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="27" cy="-132" r="7" fill="#14202f"/></g></g>
+        <g id="gt" class="pose" style="--c:#c8102e;opacity:0;transform:translate(340px,226px)"><g class="fig"><path class="lim" d="M-40 -56 L-56 -14 L-86 -12"/><path class="sing" d="M-40 -58 L-4 -90"/><circle cx="14" cy="-102" r="15" fill="#e7b58f"/><path d="M1 -110 A15 15 0 0 1 28 -108" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="11" cy="-100" r="7" fill="#14202f"/></g></g>
+        <g id="gp" class="pose" style="--c:#c8102e;opacity:0"><g class="fig"><path class="lim" d="M322 206 L292 194 L258 198"/><path class="sing" d="M322 206 L394 206"/><circle cx="414" cy="200" r="15" fill="#e7b58f"/><path d="M401 192 A15 15 0 0 1 428 194" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="411" cy="202" r="7" fill="#14202f"/></g></g>
         <g id="gb" class="pose" style="--c:#1f9d55;opacity:0;transform:translate(340px,226px)"><g class="fig"><path class="lim" d="M-34 -56 L-28 -6 L-70 -4"/><path class="sing" d="M-34 -58 L28 -64"/><path class="lim" d="M18 -58 L22 -4"/><path class="lim" d="M28 -60 L34 -4"/><circle cx="50" cy="-64" r="15" fill="#e7b58f"/><path d="M38 -74 A15 15 0 0 1 64 -72" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="47" cy="-62" r="7" fill="#14202f"/></g></g>
-        <g id="gt" class="pose" style="--c:#c8102e;opacity:0;transform:translate(330px,240px)"><g class="fig"><path class="lim" d="M-40 -54 L-50 -6 L-84 -4"/><path class="sing" d="M-40 -56 L-24 -102"/><path class="lim" d="M-28 -92 L-6 -60 L14 -44"/><circle cx="-16" cy="-120" r="15" fill="#e7b58f"/><path d="M-29 -128 A15 15 0 0 1 -2 -126" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="-19" cy="-118" r="7" fill="#14202f"/><path class="lim" d="M-22 -96 L6 -76 L24 -70"/></g></g>
-              <g id="gp" class="pose" style="--c:#c8102e;opacity:0"><g class="fig"><path class="lim" d="M300 240 L276 250 L248 252"/><path class="lim" d="M340 236 L354 252"/><path class="sing" d="M302 238 L356 234"/><circle cx="372" cy="242" r="14" fill="#e7b58f"/><path d="M360 234 A14 14 0 0 1 385 236" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="370" cy="244" r="6" fill="#14202f"/><path class="lim" d="M350 232 L372 214 L388 212"/></g></g>
+        <g id="gta" class="pose" style="--c:#c8102e;opacity:0;transform:translate(340px,226px)"><g class="fig"><path class="lim" d="M-8 -88 L-12 -58 L-26 -44"/></g></g>
+        <g id="gpa" class="pose" style="--c:#c8102e;opacity:0"><g class="fig"><path class="lim" d="M388 208 L380 236 L352 242"/></g></g>
       </svg>
       <div class="board" aria-live="polite"><span id="s0" style="color:#ff2a2a">0</span><i>vs</i><span id="s1" style="color:#3be04a">0</span></div>
     </div>
@@ -547,20 +549,17 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
     if (G.run) requestAnimationFrame(frame);
   }
   function setPose() {
-    const s = G.stage, t = G.top, ground = s !== 'neutral';
+    const s = G.stage, t = G.top, ground = s !== 'neutral', pinned = s === 'pinned';
     $('st0').style.opacity = $('st1').style.opacity = ground ? 0 : 1;
     $('gb').style.opacity = ground ? 1 : 0;
-    $('gt').style.opacity = ground && s !== 'pinned' ? 1 : 0;
-    $('gp').style.opacity = s === 'pinned' ? 1 : 0;
+    $('gt').style.opacity = $('gta').style.opacity = ground && !pinned ? 1 : 0;
+    $('gp').style.opacity = $('gpa').style.opacity = pinned ? 1 : 0;
     if (!ground) return;
-    $('gp').style.setProperty('--c', C[t]);
-    $('gt').style.setProperty('--c', C[t]);
+    ['gt', 'gta', 'gp', 'gpa'].forEach(id => $(id).style.setProperty('--c', C[t]));
     $('gb').style.setProperty('--c', C[1 - t]);
-    const P = {tilt: ['translate(340px,226px)', 'translate(330px,240px)'],
-               pin: ['translate(346px,222px) rotate(20deg)', 'translate(332px,240px) rotate(8deg)'],
-               pinned: ['translate(340px,166px) scale(1,-1)', 'translate(336px,196px) rotate(24deg)']}[s];
-    $('gb').style.transform = P[0];
-    $('gt').style.transform = P[1];
+    const T = {tilt: 'translate(340px,226px)', pin: 'translate(346px,222px) rotate(20deg)', pinned: 'translate(340px,166px) scale(1,-1)'}[s];
+    $('gb').style.transform = T;
+    if (!pinned) $('gt').style.transform = $('gta').style.transform = T;
   }
   function pop(text, i) {
     const el = document.createElement('div');
