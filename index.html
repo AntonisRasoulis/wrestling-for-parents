@@ -441,7 +441,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
 <section class="band game" id="game">
   <div class="wrap">
     <h2>Play: race to the pin</h2>
-    <p class="lead">Two players: Player 1 presses S, Player 2 presses the down arrow (or tap your button). On top, stop the needle in your slice. On bottom, stop the marker in the target to escape. Takedown, tilt, then pin to win.</p>
+    <p class="lead">Two players: Player 1 presses S, Player 2 presses the down arrow (or tap your button). On top, stop the needle in your slice. On bottom, stop the marker in the target to escape. Takedown, tilt, then pin to win, or get ahead by 15 for a tech fall.</p>
     <div class="stage" id="stage">
       <svg viewBox="0 0 640 260" aria-label="Two cartoon wrestlers on a mat">
         <rect width="640" height="175" fill="#dfe7f1"/>
@@ -590,12 +590,14 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
       if (G.stage === 'tilt') { const pts = 1 + Math.floor(Math.random() * 4); G.score[i] += pts; G.stage = 'pin'; pop(`Tilt! +${pts} back point${pts > 1 ? 's' : ''}`, i); }
       else { G.over = true; G.run = false; G.stage = 'pinned'; pop('Pin!', i); }
     } else { G.score[i] += 1; G.top = null; G.stage = 'neutral'; pop('Escape! +1', i); }
+    const tech = !G.over && G.score[i] - G.score[1 - i] >= 15;
+    if (tech) { G.over = true; G.run = false; const last = stageEl.querySelector('.pop:last-of-type'); if (last) last.textContent += ' Tech fall!'; }
     G.lvl++;
     G.lock = [now + 400, now + 400];
     $('s0').textContent = G.score[0]; $('s1').textContent = G.score[1];
     setPose();
     stageEl.classList.remove('shake'); void stageEl.offsetWidth; stageEl.classList.add('shake');
-    if (G.over) { gmsg.textContent = `Player ${i + 1} wins by pin!`; gstart.textContent = 'Play again'; gstart.hidden = false; }
+    if (G.over) { gmsg.textContent = `Player ${i + 1} wins by ${tech ? 'tech fall' : 'pin'}! (${G.score[i]}–${G.score[1 - i]})`; gstart.textContent = 'Play again'; gstart.hidden = false; }
     else { newTargets(); setMsg(); }
   }
   gstart.addEventListener('click', () => {
