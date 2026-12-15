@@ -588,7 +588,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
     }
     if (G.stage === 'neutral') { G.score[i] += 3; G.top = i; G.stage = 'tilt'; pop('Takedown! +3', i); }
     else if (i === G.top) {
-      if (G.stage === 'tilt') { G.score[i] += 3; G.stage = 'pin'; pop('Tilt! +3 back points', i); }
+      if (G.stage === 'tilt') { const pts = 1 + Math.floor(Math.random() * 4); G.score[i] += pts; G.stage = 'pin'; pop(`Tilt! +${pts} back point${pts > 1 ? 's' : ''}`, i); }
       else { G.over = true; G.run = false; G.stage = 'pinned'; pop('Pin!', i); }
     } else { G.score[i] += 1; G.top = null; G.stage = 'neutral'; pop('Escape! +1', i); }
     G.lvl++;
