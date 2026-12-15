@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wrestling for parents</title>
-<meta name="claude:search" content="A one-page general information website about high school wrestling, written for parents who are nervous about letting their son join. Visitors click hotspots on a drawing of the practice room, flip myth-buster cards that answer worries about brutality, injuries and cauliflower ear, meet team members, and see the time and money a season costs. Blue wrestling-mat colours with a red accent; like a recruiting or parent information page.">
+<meta name="claude:search" content="A one-page general information website about high school wrestling, written for parents who are nervous about letting their son join. Visitors click hotspots on a drawing of the practice room, flip myth-buster cards that answer worries about brutality, injuries and cauliflower ear, meet team members, and see the time and money a season costs. A two-player timing game at the bottom races cartoon wrestlers from takedown to pin. Blue wrestling-mat colours with a red accent; like a recruiting or parent information page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -143,6 +143,32 @@ img.ph{object-fit:cover;width:100%;height:auto;display:block;padding:0}
 .cost td{padding:9px 0;border-bottom:1px solid #dbe3ee}.cost td:last-child{text-align:right;font-weight:600}
 .cost tr:last-child td{border:0;font-size:19px;color:var(--red)}
 @media(max-width:600px){.week{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* game */
+.game{background:var(--panel)}
+.stage{position:relative;max-width:760px;margin:18px auto 0;border-radius:12px;overflow:hidden;background:#dfe7f1}
+.stage svg{display:block;width:100%;height:auto}
+.fig .lim{stroke:#e7b58f;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fig .sing{stroke:var(--c);stroke-width:30;stroke-linecap:round}
+.pose{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s;transform-box:view-box;transform-origin:0 0}
+.board{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:16px;align-items:baseline;font:700 34px/1 "Barlow Condensed",sans-serif;background:#14181f;border-radius:8px;padding:6px 16px}
+.board i{font-style:normal;font-size:18px;color:#ffb400}
+.pop{position:absolute;left:50%;top:38%;padding:4px 16px;border-radius:30px;background:var(--c);color:#fff;font:700 clamp(22px,4vw,34px) "Barlow Condensed",sans-serif;white-space:nowrap;pointer-events:none;animation:pop 1.4s forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,12px) scale(.6)}18%{opacity:1;transform:translate(-50%,0) scale(1.1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-36px)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:14px auto 0}
+.pl{background:var(--bg);border-radius:12px;padding:14px;text-align:center;border-top:6px solid var(--c);transition:opacity .2s}
+.pl h3{margin:0;color:var(--c)}
+.pl .tag2{font-size:14px;font-weight:600;color:var(--soft)}
+.pl .ind svg{display:block;width:100%;max-width:140px;height:auto;margin:8px auto}
+.pl.line .ind svg{max-width:260px;margin:34px auto}
+.pl.locked{opacity:.45}
+.key{min-height:48px;min-width:96px;border-radius:8px;border:0;background:var(--c);color:#fff;font-weight:700;font-size:20px}
+.gmsg{text-align:center;font-weight:600;margin:14px auto 0;min-height:1.6em}
+.gctl{text-align:center;margin-top:12px}
+#gstart[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.pose,.pl{transition:none}.shake{animation:none}}
 footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px)}
 </style>
 </head>
@@ -154,6 +180,7 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
   <a href="#myths">Myths vs. facts</a>
   <a href="#members">Real stories</a>
   <a href="#cost">Time and cost</a>
+  <a href="#game">Game</a>
 </nav>
 
 <!-- 1. BANNER AND WELCOME -->
@@ -410,6 +437,34 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
   </div>
 </section>
 
+<!-- 6. GAME -->
+<section class="band game" id="game">
+  <div class="wrap">
+    <h2>Play: race to the pin</h2>
+    <p class="lead">Two players: Player 1 presses S, Player 2 presses the down arrow (or tap your button). On top, stop the needle in your slice. On bottom, stop the marker in the target to escape. Takedown, tilt, then pin to win.</p>
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 640 260" aria-label="Two cartoon wrestlers on a mat">
+        <rect width="640" height="175" fill="#dfe7f1"/>
+        <rect y="175" width="640" height="85" fill="#1f4f8f"/>
+        <ellipse cx="320" cy="222" rx="270" ry="30" fill="none" stroke="#fff" stroke-width="6"/>
+        <ellipse cx="320" cy="222" rx="50" ry="7" fill="none" stroke="#fff" stroke-width="4"/>
+        <g id="st0" class="pose" style="--c:#c8102e;transform:translate(250px,226px)"><g class="fig"><path class="lim" d="M-4 -70 L-16 -38 L-26 0"/><path class="lim" d="M6 -70 L20 -38 L28 0"/><path d="M-36 0 H-18 M20 0 H38" stroke="#14202f" stroke-width="8" stroke-linecap="round"/><path class="sing" d="M0 -68 L18 -114"/><path class="lim" d="M20 -108 L44 -90 L58 -98"/><circle cx="30" cy="-134" r="15" fill="#e7b58f"/><path d="M16 -140 A15 15 0 0 1 44 -140" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="27" cy="-132" r="7" fill="#14202f"/></g></g>
+        <g id="st1" class="pose" style="--c:#1f9d55;transform:translate(390px,226px) scale(-1,1)"><g class="fig"><path class="lim" d="M-4 -70 L-16 -38 L-26 0"/><path class="lim" d="M6 -70 L20 -38 L28 0"/><path d="M-36 0 H-18 M20 0 H38" stroke="#14202f" stroke-width="8" stroke-linecap="round"/><path class="sing" d="M0 -68 L18 -114"/><path class="lim" d="M20 -108 L44 -90 L58 -98"/><circle cx="30" cy="-134" r="15" fill="#e7b58f"/><path d="M16 -140 A15 15 0 0 1 44 -140" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="27" cy="-132" r="7" fill="#14202f"/></g></g>
+        <g id="gb" class="pose" style="--c:#1f9d55;opacity:0;transform:translate(340px,226px)"><g class="fig"><path class="lim" d="M-34 -56 L-28 -6 L-70 -4"/><path class="sing" d="M-34 -58 L28 -64"/><path class="lim" d="M18 -58 L22 -4"/><path class="lim" d="M28 -60 L34 -4"/><circle cx="50" cy="-64" r="15" fill="#e7b58f"/><path d="M38 -74 A15 15 0 0 1 64 -72" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="47" cy="-62" r="7" fill="#14202f"/></g></g>
+        <g id="gt" class="pose" style="--c:#c8102e;opacity:0;transform:translate(340px,226px)"><g class="fig"><path class="lim" d="M-60 -64 L-84 -8 L-112 -4"/><path class="sing" d="M-60 -66 L-6 -98"/><path class="lim" d="M-2 -92 L26 -60"/><circle cx="12" cy="-110" r="15" fill="#e7b58f"/><path d="M-1 -118 A15 15 0 0 1 26 -116" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="9" cy="-108" r="7" fill="#14202f"/><path class="lim" d="M-10 -90 L-30 -60 L-8 -50"/></g></g>
+              <g id="gp" class="pose" style="--c:#c8102e;opacity:0"><g class="fig"><path class="lim" d="M318 206 L292 226 L262 230"/><path class="sing" d="M318 204 L376 196"/><path class="lim" d="M368 198 L390 222"/><path class="lim" d="M356 200 L368 224"/><circle cx="396" cy="186" r="15" fill="#e7b58f"/><path d="M383 178 A15 15 0 0 1 410 179" stroke="#14202f" stroke-width="5" fill="none"/><circle cx="393" cy="188" r="7" fill="#14202f"/></g></g>
+      </svg>
+      <div class="board" aria-live="polite"><span id="s0" style="color:#ff2a2a">0</span><i>vs</i><span id="s1" style="color:#3be04a">0</span></div>
+    </div>
+    <div class="players">
+      <div class="pl" id="pl0" style="--c:#c8102e"><h3>Player 1</h3><div class="tag2" id="r0">Neutral</div><div class="ind" id="i0"></div><button class="key" id="k0" aria-label="Player 1 move (S key)">S</button></div>
+      <div class="pl" id="pl1" style="--c:#1f9d55"><h3>Player 2</h3><div class="tag2" id="r1">Neutral</div><div class="ind" id="i1"></div><button class="key" id="k1" aria-label="Player 2 move (down arrow)">↓</button></div>
+    </div>
+    <p class="gmsg" id="gmsg" aria-live="polite">Press start when both players are ready.</p>
+    <div class="gctl"><button class="btn" id="gstart">Start match</button></div>
+  </div>
+</section>
+
 <footer>Wrestling for Parents</footer>
 
 <script>
@@ -453,6 +508,112 @@ footer{background:#0a1a30;color:#9fb2c9;font-size:14px;padding:22px max(5vw,16px
     });
   }));
 
+
+  /* game */
+  const C = ['#c8102e', '#1f9d55'];
+  const G = {stage: 'neutral', top: null, score: [0, 0], run: false, over: false, lock: [0, 0], lvl: 0, ind: [{}, {}]};
+  const $ = id => document.getElementById(id);
+  const stageEl = $('stage'), gmsg = $('gmsg'), gstart = $('gstart');
+  const pls = [$('pl0'), $('pl1')];
+  const arc = (a, w) => {
+    const pt = d => { const t = d * Math.PI / 180; return (60 + 48 * Math.sin(t)).toFixed(1) + ' ' + (60 - 48 * Math.cos(t)).toFixed(1); };
+    return `M${pt(a)} A48 48 0 0 1 ${pt(a + w)}`;
+  };
+  const roleOf = i => G.top === null ? 'Neutral' : (i === G.top ? 'Top' : 'Bottom');
+  function newTargets() {
+    for (let i = 0; i < 2; i++) {
+      const role = roleOf(i), j = 0.9 + Math.random() * 0.2;
+      if (role !== 'Bottom') {
+        const w = G.stage === 'neutral' ? 70 : G.stage === 'tilt' ? 60 : 50;
+        G.ind[i] = {k: 'circle', a: Math.random() * 360, w, per: 1500 * 0.9 ** Math.min(G.lvl, 6) * j, ph: Math.random(), cur: 0};
+        $('i' + i).innerHTML = `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#c9d5e3" stroke-width="14"/><path d="${arc(G.ind[i].a, w)}" fill="none" stroke="${C[i]}" stroke-width="14"/><line class="nd" x1="60" y1="60" x2="60" y2="8" stroke="#14202f" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#14202f"/></svg>`;
+      } else {
+        const w = G.stage === 'tilt' ? 0.12 : 0.09;
+        G.ind[i] = {k: 'line', x: Math.random() * (1 - w), w, per: 1300 * 0.92 ** Math.min(G.lvl, 6) * j, ph: Math.random(), cur: 0};
+        $('i' + i).innerHTML = `<svg viewBox="0 0 240 44"><rect x="10" y="18" width="220" height="8" rx="4" fill="#c9d5e3"/><rect x="${(10 + 220 * G.ind[i].x).toFixed(1)}" y="12" width="${(220 * w).toFixed(1)}" height="20" rx="4" fill="${C[i]}"/><rect class="mk" x="8" y="4" width="5" height="36" rx="2" fill="#14202f"/></svg>`;
+      }
+      G.ind[i].el = $('i' + i).querySelector(role !== 'Bottom' ? '.nd' : '.mk');
+      pls[i].classList.toggle('line', role === 'Bottom');
+      $('r' + i).textContent = role;
+    }
+  }
+  function frame(now) {
+    for (let i = 0; i < 2; i++) {
+      const d = G.ind[i];
+      const f = (now / d.per + d.ph) % 1;
+      if (d.k === 'circle') { d.cur = f * 360; d.el.setAttribute('transform', `rotate(${d.cur.toFixed(1)} 60 60)`); }
+      else { d.cur = f < 0.5 ? f * 2 : 2 - f * 2; d.el.setAttribute('x', (10 + 220 * d.cur - 2.5).toFixed(1)); }
+    }
+    if (G.run) requestAnimationFrame(frame);
+  }
+  function setPose() {
+    const s = G.stage, t = G.top, ground = s !== 'neutral';
+    $('st0').style.opacity = $('st1').style.opacity = ground ? 0 : 1;
+    $('gb').style.opacity = ground ? 1 : 0;
+    $('gt').style.opacity = ground && s !== 'pinned' ? 1 : 0;
+    $('gp').style.opacity = s === 'pinned' ? 1 : 0;
+    if (!ground) return;
+    $('gp').style.setProperty('--c', C[t]);
+    $('gt').style.setProperty('--c', C[t]);
+    $('gb').style.setProperty('--c', C[1 - t]);
+    const P = {tilt: ['translate(340px,226px)', 'translate(340px,226px)'],
+               pin: ['translate(346px,222px) rotate(20deg)', 'translate(340px,220px) rotate(12deg)'],
+               pinned: ['translate(340px,166px) scale(1,-1)', 'translate(336px,196px) rotate(24deg)']}[s];
+    $('gb').style.transform = P[0];
+    $('gt').style.transform = P[1];
+  }
+  function pop(text, i) {
+    const el = document.createElement('div');
+    el.className = 'pop'; el.textContent = text; el.style.setProperty('--c', C[i]);
+    stageEl.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+  function setMsg() {
+    const n = G.top + 1;
+    gmsg.textContent = G.stage === 'neutral' ? 'Neutral: race for the takedown!'
+      : G.stage === 'tilt' ? `Player ${n} is on top. Tilt him, or escape!`
+      : `Player ${n} has him tilted. Pin him, or escape!`;
+  }
+  function press(i) {
+    if (!G.run || G.over) return;
+    const now = performance.now();
+    if (now < G.lock[i]) return;
+    const d = G.ind[i];
+    const ok = d.k === 'circle' ? ((d.cur - d.a + 360) % 360) <= d.w : d.cur >= d.x && d.cur <= d.x + d.w;
+    if (!ok) {
+      G.lock[i] = now + 650;
+      pls[i].classList.add('locked');
+      setTimeout(() => pls[i].classList.remove('locked'), 650);
+      return;
+    }
+    if (G.stage === 'neutral') { G.score[i] += 3; G.top = i; G.stage = 'tilt'; pop('Takedown! +3', i); }
+    else if (i === G.top) {
+      if (G.stage === 'tilt') { G.score[i] += 3; G.stage = 'pin'; pop('Tilt! +3 back points', i); }
+      else { G.over = true; G.run = false; G.stage = 'pinned'; pop('Pin!', i); }
+    } else { G.score[i] += 1; G.top = null; G.stage = 'neutral'; pop('Escape! +1', i); }
+    G.lvl++;
+    G.lock = [now + 400, now + 400];
+    $('s0').textContent = G.score[0]; $('s1').textContent = G.score[1];
+    setPose();
+    stageEl.classList.remove('shake'); void stageEl.offsetWidth; stageEl.classList.add('shake');
+    if (G.over) { gmsg.textContent = `Player ${i + 1} wins by pin!`; gstart.textContent = 'Play again'; gstart.hidden = false; }
+    else { newTargets(); setMsg(); }
+  }
+  gstart.addEventListener('click', () => {
+    Object.assign(G, {stage: 'neutral', top: null, score: [0, 0], run: true, over: false, lock: [0, 0], lvl: 0});
+    $('s0').textContent = $('s1').textContent = '0';
+    setPose(); newTargets(); setMsg();
+    gstart.hidden = true;
+    requestAnimationFrame(frame);
+  });
+  document.addEventListener('keydown', e => {
+    if (!G.run || e.repeat) return;
+    if (e.key === 's' || e.key === 'S') press(0);
+    else if (e.key === 'ArrowDown') { e.preventDefault(); press(1); }
+  });
+  [0, 1].forEach(i => $('k' + i).addEventListener('pointerdown', e => { e.preventDefault(); press(i); }));
+  newTargets();
+  frame(performance.now());
 }
 </script>
 </body>
